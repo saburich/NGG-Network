@@ -1,0 +1,13 @@
+diff --git a/ui/servers.js b/ui/servers.js
+index 360bca3..759d47a 100644
+--- a/ui/servers.js
++++ b/ui/servers.js
+@@ -214,7 +214,7 @@ const servers=(()=>{
+    case 'tab':reset();tab=i;break
+    case 'edit':edit=i;tab=1;break
+    case 'zip':return pack(s)
+-   case 'power':return command(s.running?'stopServer':'startServer',{id:s.id})
++   case 'power':return command((s.running||s.starting)?'stopServer':'startServer',{id:s.id})
+    case 'invite':{
+     const partyLink=typeof party52!=='undefined'&&s.address?.startsWith('26.')?btn('party:share','Ссылка 52 Party','hot'):''
+     const share='https://saburich.github.io/NGG-Network/join.html?code='+encodeURIComponent(s.code);return popup('Приглашение на сервер',partyLink+`<p>Отправьте другу код или ссылку. Ссылка кликабельна в любом мессенджере: она открывает страницу с кнопкой «Открыть 52 Launcher», а та сразу подставляет код в форму подключения. Друг должен быть в той же сети Radmin VPN / LAN, что и вы (или сервер должен быть открыт через интернет).</p><label>Код приглашения<input readonly value="${esc(s.code)}" onclick="this.select()"></label><div class="subline">${btn('copyAddress','Скопировать код','hot')}</div><label>Адрес сервера<input readonly value="${esc(s.address||('127.0.0.1:'+s.port))}" onclick="this.select()"></label><div class="subline">${btn('copyAddr','Скопировать адрес')}</div><label>Ссылка-приглашение<input readonly value="${esc(share)}" onclick="this.select()"></label><div class="subline">${btn('copyLink','Скопировать ссылку','hot')}</div>`)}
